@@ -1,6 +1,7 @@
 # User files
 *.user
 *.user.*
+*.local.ps1
 
 # Why, macOS, why?
 .DS_Store
