@@ -1,6 +1,7 @@
 # User files
 *.user
 *.user.*
+*.local.ps1
 
 # Why, macOS, why?
 .DS_Store
@@ -11,7 +12,11 @@
 
 # Generic Build Dir
 [Bb]uild/
+build*/
 cmake-build-*/
+install-*/
+# Third-party dependencies installed by .github/scripts/build.ps1
+dependencies-bin/
 
 # IDE/Editor config folders
 .vscode/
