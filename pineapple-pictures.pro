@@ -39,6 +39,7 @@ SOURCES += \
     app/toolbutton.cpp \
     app/settings.cpp \
     app/settingsdialog.cpp \
+    app/colorbutton.cpp \
     app/metadatamodel.cpp \
     app/metadatadialog.cpp \
     app/exiv2wrapper.cpp \
@@ -60,6 +61,7 @@ HEADERS += \
     app/toolbutton.h \
     app/settings.h \
     app/settingsdialog.h \
+    app/colorbutton.cpp \
     app/metadatamodel.h \
     app/metadatadialog.h \
     app/exiv2wrapper.h \
