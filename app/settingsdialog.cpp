@@ -4,6 +4,7 @@
 
 #include "settingsdialog.h"
 
+#include "colorbutton.h"
 #include "settings.h"
 #include "shortcutedit.h"
 
@@ -11,7 +12,9 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QFormLayout>
+#include <QHBoxLayout>
 #include <QKeySequenceEdit>
+#include <QPushButton>
 #include <QScrollArea>
 #include <QSplitter>
 #include <QStringListModel>
@@ -31,6 +34,10 @@ SettingsDialog::SettingsDialog(QWidget *parent)
     , m_mouseWheelBehavior(new QComboBox)
     , m_initWindowSizeBehavior(new QComboBox)
     , m_hiDpiRoundingPolicyBehavior(new QComboBox)
+    , m_lightCheckerboardBaseColor(new ColorButton)
+    , m_lightCheckerboardAlternateColor(new ColorButton)
+    , m_darkCheckerboardBaseColor(new ColorButton)
+    , m_darkCheckerboardAlternateColor(new ColorButton)
 {
     this->setWindowTitle(tr("Settings"));
 
@@ -41,6 +48,10 @@ SettingsDialog::SettingsDialog(QWidget *parent)
     QWidget * settingsFormHolder = new QWidget;
     QFormLayout * settingsForm = new QFormLayout(settingsFormHolder);
     settingsTabs->addTab(settingsFormHolder, tr("Options"));
+
+    QWidget * checkerboardFormHolder = new QWidget;
+    QFormLayout * checkerboardForm = new QFormLayout(checkerboardFormHolder);
+    settingsTabs->addTab(checkerboardFormHolder, tr("Checkerboard"));
 
     QSplitter * shortcutEditorSplitter = new QSplitter;
     shortcutEditorSplitter->setOrientation(Qt::Vertical);
@@ -128,10 +139,46 @@ SettingsDialog::SettingsDialog(QWidget *parent)
     settingsForm->addRow(tr("Use built-in window closing animation"), m_useBuiltInCloseAnimation);
     settingsForm->addRow(tr("Show title bar"), m_showTitleBar);
     settingsForm->addRow(tr("Show bird's-eye view"), m_showBirdEyeView);
-    settingsForm->addRow(tr("Use light-colored checkerboard"), m_useLightCheckerboard);
     settingsForm->addRow(tr("Loop the loaded gallery"), m_loopGallery);
     settingsForm->addRow(tr("Automatically fit long images"), m_autoLongImageMode);
     settingsForm->addRow(tr("Limit SVG support to SVG Tiny 1.2"), m_svgTiny12Only);
+
+    // The checkerboard tab: which color set (light or dark) to use by default,
+    // and the two square colors of each set with a button to restore the defaults.
+    checkerboardForm->addRow(tr("Use light-colored checkerboard"), m_useLightCheckerboard);
+    const auto addCheckerboardColorsRow = [this, checkerboardForm](const QString & label, bool light,
+                                                                   ColorButton * base, ColorButton * alternate) {
+        const Settings::CheckerboardColors colors = Settings::instance()->checkerboardColors(light);
+        base->setColor(colors.base);
+        alternate->setColor(colors.alternate);
+
+        QPushButton * resetButton = new QPushButton(tr("Reset"));
+        resetButton->setAutoDefault(false);
+        QHBoxLayout * colorsLayout = new QHBoxLayout;
+        colorsLayout->setContentsMargins(QMargins());
+        colorsLayout->setSpacing(2);
+        colorsLayout->addWidget(base);
+        colorsLayout->addWidget(alternate);
+        colorsLayout->addWidget(resetButton);
+        colorsLayout->addStretch();
+        checkerboardForm->addRow(label, colorsLayout);
+
+        const auto saveColors = [light, base, alternate](){
+            Settings::instance()->setCheckerboardColors(light, { base->color(), alternate->color() });
+        };
+        connect(base, &ColorButton::colorChanged, this, saveColors);
+        connect(alternate, &ColorButton::colorChanged, this, saveColors);
+        connect(resetButton, &QPushButton::clicked, this, [light, base, alternate](){
+            const Settings::CheckerboardColors defaults = Settings::defaultCheckerboardColors(light);
+            base->setColor(defaults.base);
+            alternate->setColor(defaults.alternate);
+        });
+    };
+    addCheckerboardColorsRow(tr("Light checkerboard colors"), true,
+                             m_lightCheckerboardBaseColor, m_lightCheckerboardAlternateColor);
+    addCheckerboardColorsRow(tr("Dark checkerboard colors"), false,
+                             m_darkCheckerboardBaseColor, m_darkCheckerboardAlternateColor);
+
     settingsForm->addRow(tr("Double-click behavior"), m_doubleClickBehavior);
     settingsForm->addRow(tr("Mouse wheel behavior"), m_mouseWheelBehavior);
     settingsForm->addRow(tr("Default window state"), m_initWindowSizeBehavior);

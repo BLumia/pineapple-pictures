@@ -28,6 +28,10 @@ GraphicsView::GraphicsView(QWidget *parent)
     setAcceptDrops(false);
     setCheckerboardEnabled(false);
 
+    connect(Settings::instance(), &Settings::checkerboardAppearanceChanged, this, [this](){
+        updateCheckerboardBrush();
+    });
+
     connect(horizontalScrollBar(), &QScrollBar::valueChanged, this, &GraphicsView::viewportRectChanged);
     connect(verticalScrollBar(), &QScrollBar::valueChanged, this, &GraphicsView::viewportRectChanged);
 }
@@ -476,22 +480,29 @@ bool GraphicsView::shouldIgnoreMousePressMoveEvent(const QMouseEvent *event) con
 void GraphicsView::setCheckerboardEnabled(bool enabled, bool invertColor)
 {
     m_checkerboardEnabled = enabled;
-    bool isLightCheckerboard = Settings::instance()->useLightCheckerboard() ^ invertColor;
-    if (m_checkerboardEnabled) {
-        // Prepare background check-board pattern
-        QPixmap tilePixmap(0x20, 0x20);
-        tilePixmap.fill(isLightCheckerboard ? QColor(220, 220, 220, 170) : QColor(35, 35, 35, 170));
-        QPainter tilePainter(&tilePixmap);
-        constexpr QColor color(45, 45, 45, 170);
-        constexpr QColor invertedColor(210, 210, 210, 170);
-        tilePainter.fillRect(0, 0, 0x10, 0x10, isLightCheckerboard ? invertedColor : color);
-        tilePainter.fillRect(0x10, 0x10, 0x10, 0x10, isLightCheckerboard ? invertedColor : color);
-        tilePainter.end();
+    m_checkerboardInvertColor = invertColor;
+    updateCheckerboardBrush();
+}
 
-        setBackgroundBrush(tilePixmap);
-    } else {
+void GraphicsView::updateCheckerboardBrush()
+{
+    if (!m_checkerboardEnabled) {
         setBackgroundBrush(Qt::transparent);
+        return;
     }
+
+    const bool isLightCheckerboard = Settings::instance()->useLightCheckerboard() ^ m_checkerboardInvertColor;
+    const Settings::CheckerboardColors colors = Settings::instance()->checkerboardColors(isLightCheckerboard);
+
+    // Prepare background check-board pattern
+    QPixmap tilePixmap(0x20, 0x20);
+    tilePixmap.fill(colors.base);
+    QPainter tilePainter(&tilePixmap);
+    tilePainter.fillRect(0, 0, 0x10, 0x10, colors.alternate);
+    tilePainter.fillRect(0x10, 0x10, 0x10, 0x10, colors.alternate);
+    tilePainter.end();
+
+    setBackgroundBrush(tilePixmap);
 }
 
 void GraphicsView::applyTransformationModeByScaleFactor()

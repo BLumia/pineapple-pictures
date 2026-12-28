@@ -67,6 +67,7 @@ private:
     bool isThingSmallerThanWindowWith(const QTransform &transform) const;
     bool shouldIgnoreMousePressMoveEvent(const QMouseEvent *event) const;
     void setCheckerboardEnabled(bool enabled, bool invertColor = false);
+    void updateCheckerboardBrush();
     void applyTransformationModeByScaleFactor();
 
     inline bool shouldAvoidTransform() const;
@@ -78,7 +79,9 @@ private:
     bool m_longImageMode = false;
     bool m_avoidResetTransform = false;
     bool m_checkerboardEnabled = false;
-    bool m_useLightCheckerboard = false;
+    // whether the checkerboard currently shown uses the color set opposite to
+    // the one chosen in the settings (Shift + toggle)
+    bool m_checkerboardInvertColor = false;
     bool m_firstUserMediaLoaded = false;
 };
 

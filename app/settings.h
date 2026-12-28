@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <QColor>
 #include <QObject>
 #include <QSettings>
 
@@ -19,6 +20,13 @@ public:
         Minimize,
     };
     Q_ENUM(DoubleClickBehavior)
+
+    // A checkerboard is a tile filled with the base color, with the two
+    // alternating squares drawn on top of it using the alternate color.
+    struct CheckerboardColors {
+        QColor base;
+        QColor alternate;
+    };
 
     enum MouseWheelBehavior {
         Zoom,
@@ -47,6 +55,8 @@ public:
     MouseWheelBehavior mouseWheelBehavior() const;
     WindowSizeBehavior initWindowSizeBehavior() const;
     Qt::HighDpiScaleFactorRoundingPolicy hiDpiScaleFactorBehavior() const;
+    CheckerboardColors checkerboardColors(bool light) const;
+    static CheckerboardColors defaultCheckerboardColors(bool light);
 
     void setStayOnTop(bool on);
     void setUseBuiltInCloseAnimation(bool on);
@@ -60,6 +70,7 @@ public:
     void setMouseWheelBehavior(MouseWheelBehavior mwb);
     void setInitWindowSizeBehavior(WindowSizeBehavior wsb);
     void setHiDpiScaleFactorBehavior(Qt::HighDpiScaleFactorRoundingPolicy hidpi);
+    void setCheckerboardColors(bool light, const CheckerboardColors &colors);
 
     void applyUserShortcuts(QWidget * widget);
     bool setShortcutsForAction(QWidget * widget, const QString & objectName,
@@ -73,6 +84,8 @@ private:
     QSettings *m_qsettings;
 
 signals:
+    // emitted when the checkerboard colors or the preferred light/dark set changed
+    void checkerboardAppearanceChanged();
 
 public slots:
 };

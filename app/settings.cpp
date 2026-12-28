@@ -121,6 +121,33 @@ Qt::HighDpiScaleFactorRoundingPolicy Settings::hiDpiScaleFactorBehavior() const
     return QEnumHelper::fromString<Qt::HighDpiScaleFactorRoundingPolicy>(result, Qt::HighDpiScaleFactorRoundingPolicy::PassThrough);
 }
 
+Settings::CheckerboardColors Settings::checkerboardColors(bool light) const
+{
+    const QString prefix = light ? "light_checkerboard_" : "dark_checkerboard_";
+    const CheckerboardColors defaults = defaultCheckerboardColors(light);
+
+    // Colors are stored as "#aarrggbb" (see QColor::name()), the alpha channel
+    // included since the checkerboard is semi-transparent by design.
+    const auto readColor = [&](const char * key, const QColor & defaultValue) {
+        const QColor color(m_qsettings->value(prefix + key).toString());
+        return color.isValid() ? color : defaultValue;
+    };
+
+    return {
+        readColor("base_color", defaults.base),
+        readColor("alternate_color", defaults.alternate)
+    };
+}
+
+Settings::CheckerboardColors Settings::defaultCheckerboardColors(bool light)
+{
+    if (light) {
+        return { QColor(220, 220, 220, 170), QColor(210, 210, 210, 170) };
+    } else {
+        return { QColor(35, 35, 35, 170), QColor(45, 45, 45, 170) };
+    }
+}
+
 void Settings::setStayOnTop(bool on)
 {
     m_qsettings->setValue("stay_on_top", on);
@@ -149,6 +176,7 @@ void Settings::setUseLightCheckerboard(bool light)
 {
     m_qsettings->setValue("use_light_checkerboard", light);
     m_qsettings->sync();
+    emit checkerboardAppearanceChanged();
 }
 
 void Settings::setLoopGallery(bool on)
@@ -191,6 +219,16 @@ void Settings::setHiDpiScaleFactorBehavior(Qt::HighDpiScaleFactorRoundingPolicy 
 {
     m_qsettings->setValue("hidpi_scale_factor_behavior", QEnumHelper::toString(hidpi));
     m_qsettings->sync();
+}
+
+void Settings::setCheckerboardColors(bool light, const CheckerboardColors &colors)
+{
+    const QString prefix = light ? "light_checkerboard_" : "dark_checkerboard_";
+    m_qsettings->setValue(prefix + "base_color", colors.base.name(QColor::HexArgb));
+    m_qsettings->setValue(prefix + "alternate_color", colors.alternate.name(QColor::HexArgb));
+    m_qsettings->sync();
+
+    emit checkerboardAppearanceChanged();
 }
 
 void Settings::applyUserShortcuts(QWidget *widget)

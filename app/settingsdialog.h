@@ -10,6 +10,7 @@
 
 class QCheckBox;
 class QComboBox;
+class ColorButton;
 class SettingsDialog : public QDialog
 {
     Q_OBJECT
@@ -34,6 +35,10 @@ private:
     QComboBox * m_mouseWheelBehavior = nullptr;
     QComboBox * m_initWindowSizeBehavior = nullptr;
     QComboBox * m_hiDpiRoundingPolicyBehavior = nullptr;
+    ColorButton * m_lightCheckerboardBaseColor = nullptr;
+    ColorButton * m_lightCheckerboardAlternateColor = nullptr;
+    ColorButton * m_darkCheckerboardBaseColor = nullptr;
+    ColorButton * m_darkCheckerboardAlternateColor = nullptr;
 };
 
 #endif // SETTINGSDIALOG_H

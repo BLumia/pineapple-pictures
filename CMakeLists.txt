@@ -50,6 +50,7 @@ set (PPIC_CPP_FILES
     app/toolbutton.cpp
     app/settings.cpp
     app/settingsdialog.cpp
+    app/colorbutton.cpp
     app/aboutdialog.cpp
     app/metadatamodel.cpp
     app/metadatadialog.cpp
@@ -72,6 +73,7 @@ set (PPIC_HEADER_FILES
     app/toolbutton.h
     app/settings.h
     app/settingsdialog.h
+    app/colorbutton.h
     app/aboutdialog.h
     app/metadatamodel.h
     app/metadatadialog.h
