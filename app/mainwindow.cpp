@@ -420,6 +420,10 @@ void MainWindow::mouseDoubleClickEvent(QMouseEvent *event)
         toggleFullscreen();
         event->accept();
         break;
+    case Settings::DoubleClickBehavior::Minimize:
+        showMinimized();
+        event->accept();
+        break;
     case Settings::DoubleClickBehavior::Ignore:
         break;
     }

@@ -82,7 +82,8 @@ SettingsDialog::SettingsDialog(QWidget *parent)
         { Settings::DoubleClickBehavior::Ignore, tr("Do nothing") },
         { Settings::DoubleClickBehavior::Close, tr("Close the window") },
         { Settings::DoubleClickBehavior::Maximize, tr("Toggle maximize") },
-        { Settings::DoubleClickBehavior::FullScreen, tr("Toggle fullscreen") }
+        { Settings::DoubleClickBehavior::FullScreen, tr("Toggle fullscreen") },
+        { Settings::DoubleClickBehavior::Minimize, tr("Minimize") }
     };
 
     static QList< QPair<Settings::MouseWheelBehavior, QString> > _mw_options {

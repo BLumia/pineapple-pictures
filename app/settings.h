@@ -16,6 +16,7 @@ public:
         Close,
         Maximize,
         FullScreen,
+        Minimize,
     };
     Q_ENUM(DoubleClickBehavior)
 
