@@ -132,8 +132,16 @@ MainWindow::MainWindow(QWidget *parent)
 
     m_am->setupAction(this);
 
+    // The bottom bar's zoom button offers "Actual Size" unless the view is
+    // already at 100%, in which case it offers "Fit to View" instead.
+    const auto updateZoomToggle = [this](qreal scaleFactor) {
+        m_am->updateZoomToggleAction(qFuzzyCompare(scaleFactor, 1.0));
+    };
+    connect(m_graphicsView, &GraphicsView::scaleFactorChanged, this, updateZoomToggle);
+    updateZoomToggle(m_graphicsView->scaleFactor());
+
     m_bottomButtonGroup = new BottomButtonGroup({
-        m_am->actionActualSize,
+        m_am->actionToggleActualSizeFit,
         m_am->actionToggleMaximize,
         m_am->actionZoomIn,
         m_am->actionZoomOut,
@@ -797,6 +805,15 @@ void MainWindow::on_actionActualSize_triggered()
     m_graphicsView->resetScale();
     m_graphicsView->setEnableAutoFitInView(false);
     m_graphicsView->setLongImageMode(false);
+}
+
+void MainWindow::on_actionToggleActualSizeFit_triggered()
+{
+    if (qFuzzyCompare(m_graphicsView->scaleFactor(), 1.0)) {
+        on_actionFitInView_triggered();
+    } else {
+        on_actionActualSize_triggered();
+    }
 }
 
 void MainWindow::on_actionToggleMaximize_triggered()

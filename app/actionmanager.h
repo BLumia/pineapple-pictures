@@ -19,13 +19,23 @@ public:
     void retranslateUi(MainWindow *MainWindow);
     void setupShortcuts();
 
+    // actionToggleActualSizeFit shows what clicking it will do: "Actual Size"
+    // unless the view is already at 100%, in which case it offers "Fit to View".
+    void updateZoomToggleAction(bool atActualSize);
+
     static QIcon loadHidpiIcon(const QString &resp, QSize sz = QSize(32, 32));
+
+private:
+    QIcon m_iconActualSize;
+    QIcon m_iconZoomFit;
+    bool m_zoomToggleAtActualSize = false;
 
 public:
     QAction *actionOpen;
     QAction *actionSaveAs;
 
     QAction *actionActualSize;
+    QAction *actionToggleActualSizeFit;
     QAction *actionToggleMaximize;
     QAction *actionZoomIn;
     QAction *actionZoomOut;

@@ -38,6 +38,7 @@ void ActionManager::setupAction(MainWindow *mainWindow)
     };
     #define CREATE_NEW_ICON_ACTION(w, a, i) create_action(w, &a, ICON_NAME(i), ACTION_NAME(a))
     CREATE_NEW_ICON_ACTION(mainWindow, actionActualSize, zoom-original);
+    CREATE_NEW_ICON_ACTION(mainWindow, actionToggleActualSizeFit, zoom-original);
     CREATE_NEW_ICON_ACTION(mainWindow, actionToggleMaximize, view-fullscreen);
     CREATE_NEW_ICON_ACTION(mainWindow, actionZoomIn, zoom-in);
     CREATE_NEW_ICON_ACTION(mainWindow, actionZoomOut, zoom-out);
@@ -75,6 +76,10 @@ void ActionManager::setupAction(MainWindow *mainWindow)
     #undef CREATE_NEW_ACTION
     #undef CREATE_NEW_THEMEICON_ACTION
 
+    // both states of the "Actual Size / Fit to View" toggle
+    m_iconActualSize = loadHidpiIcon(ICON_NAME(zoom-original));
+    m_iconZoomFit = loadHidpiIcon(ICON_NAME(zoom-fit-best));
+
     retranslateUi(mainWindow);
 
     QMetaObject::connectSlotsByName(mainWindow);
@@ -88,6 +93,7 @@ void ActionManager::retranslateUi(MainWindow *mainWindow)
     actionSaveAs->setText(QCoreApplication::translate("MainWindow", "Save &As...", nullptr));
 
     actionActualSize->setText(QCoreApplication::translate("MainWindow", "Actual Size", nullptr));
+    actionToggleActualSizeFit->setText(QCoreApplication::translate("MainWindow", "Actual Size / Fit to View", nullptr));
     actionToggleMaximize->setText(QCoreApplication::translate("MainWindow", "Toggle Maximize", nullptr));
     actionZoomIn->setText(QCoreApplication::translate("MainWindow", "Zoom In", nullptr));
     actionZoomOut->setText(QCoreApplication::translate("MainWindow", "Zoom Out", nullptr));
@@ -126,6 +132,17 @@ void ActionManager::retranslateUi(MainWindow *mainWindow)
 #endif // Q_OS_WIN
     actionProperties->setText(QCoreApplication::translate("MainWindow", "Properties", nullptr));
     actionQuitApp->setText(QCoreApplication::translate("MainWindow", "Quit", nullptr));
+
+    updateZoomToggleAction(m_zoomToggleAtActualSize);
+}
+
+void ActionManager::updateZoomToggleAction(bool atActualSize)
+{
+    m_zoomToggleAtActualSize = atActualSize;
+    actionToggleActualSizeFit->setIcon(atActualSize ? m_iconZoomFit : m_iconActualSize);
+    actionToggleActualSizeFit->setToolTip(atActualSize
+        ? QCoreApplication::translate("MainWindow", "Fit to View", nullptr)
+        : QCoreApplication::translate("MainWindow", "Actual Size", nullptr));
 }
 
 void ActionManager::setupShortcuts()

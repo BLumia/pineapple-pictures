@@ -53,6 +53,8 @@ public:
 signals:
     void navigatorViewRequired(bool required, QTransform transform);
     void viewportRectChanged();
+    // emitted whenever the view's scale factor changed (zoom, fit, reset, ...)
+    void scaleFactorChanged(qreal scaleFactor);
 
 public slots:
     void toggleCheckerboard(bool invertCheckerboardColor = false);

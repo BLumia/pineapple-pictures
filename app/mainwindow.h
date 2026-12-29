@@ -79,6 +79,7 @@ private slots:
     void on_actionSaveAs_triggered();
 
     void on_actionActualSize_triggered();
+    void on_actionToggleActualSizeFit_triggered();
     void on_actionToggleMaximize_triggered();
     void on_actionZoomIn_triggered();
     void on_actionZoomOut_triggered();

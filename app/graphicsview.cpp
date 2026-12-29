@@ -136,6 +136,7 @@ void GraphicsView::resetTransform()
 {
     if (!shouldAvoidTransform()) {
         QGraphicsView::resetTransform();
+        emit scaleFactorChanged(scaleFactor());
     }
 }
 
@@ -146,6 +147,7 @@ void GraphicsView::zoomView(qreal scaleFactor)
     scale(scaleFactor, scaleFactor);
     applyTransformationModeByScaleFactor();
     emit navigatorViewRequired(!isThingSmallerThanWindowWith(transform()), transform());
+    emit scaleFactorChanged(this->scaleFactor());
 }
 
 // This is always according to user's view.
@@ -163,6 +165,7 @@ void GraphicsView::rotateView(bool clockwise)
     // Apply transformation mode but don't emit navigator signal here
     // Let displayScene() handle the navigator visibility correctly
     applyTransformationModeByScaleFactor();
+    emit scaleFactorChanged(scaleFactor());
 }
 
 void GraphicsView::flipView(bool horizontal)
@@ -175,6 +178,7 @@ void GraphicsView::flipView(bool horizontal)
 
     // Ensure the navigation view is also flipped.
     emit navigatorViewRequired(!isThingSmallerThanWindowWith(transform()), transform());
+    emit scaleFactorChanged(scaleFactor());
 }
 
 void GraphicsView::resetScale()
@@ -182,12 +186,14 @@ void GraphicsView::resetScale()
     setTransform(resetScale(transform()));
     applyTransformationModeByScaleFactor();
     emit navigatorViewRequired(!isThingSmallerThanWindowWith(transform()), transform());
+    emit scaleFactorChanged(scaleFactor());
 }
 
 void GraphicsView::fitInView(const QRectF &rect, Qt::AspectRatioMode aspectRadioMode)
 {
     QGraphicsView::fitInView(rect, aspectRadioMode);
     applyTransformationModeByScaleFactor();
+    emit scaleFactorChanged(scaleFactor());
 }
 
 void GraphicsView::fitByOrientation(Qt::Orientation ori, bool scaleDownOnly)
@@ -282,6 +288,7 @@ void GraphicsView::fitByOrientation(Qt::Orientation ori, bool scaleDownOnly)
 
     applyTransformationModeByScaleFactor();
     emit navigatorViewRequired(!isThingSmallerThanWindowWith(transform()), transform());
+    emit scaleFactorChanged(scaleFactor());
 }
 
 bool GraphicsView::isLongImage() const
