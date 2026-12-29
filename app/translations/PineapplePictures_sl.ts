@@ -174,8 +174,8 @@
 <context>
     <name>GraphicsScene</name>
     <message>
+        <location filename="../mainwindow.cpp" line="313"/>
         <location filename="../graphicsscene.cpp" line="102"/>
-        <location filename="../mainwindow.cpp" line="305"/>
         <source>Drag image here</source>
         <translation>Povlecite sliko sem</translation>
     </message>
@@ -183,14 +183,14 @@
 <context>
     <name>GraphicsView</name>
     <message>
-        <location filename="../graphicsview.cpp" line="51"/>
+        <location filename="../graphicsview.cpp" line="55"/>
         <source>File is not a valid image</source>
         <translation>Datoteka ni veljavna slika</translation>
     </message>
     <message>
-        <location filename="../graphicsview.cpp" line="55"/>
-        <location filename="../graphicsview.cpp" line="60"/>
-        <location filename="../graphicsview.cpp" line="71"/>
+        <location filename="../graphicsview.cpp" line="59"/>
+        <location filename="../graphicsview.cpp" line="64"/>
+        <location filename="../graphicsview.cpp" line="75"/>
         <source>Image data is invalid or currently unsupported</source>
         <translation>Podatki o sliki so neveljavni ali trenutno niso podprti</translation>
     </message>
@@ -198,227 +198,234 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../mainwindow.cpp" line="196"/>
-        <location filename="../mainwindow.cpp" line="584"/>
+        <location filename="../mainwindow.cpp" line="204"/>
+        <location filename="../mainwindow.cpp" line="596"/>
         <source>File url list is empty</source>
         <translation>Seznam url-jev datotek je prazen</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="478"/>
+        <location filename="../mainwindow.cpp" line="490"/>
         <source>&amp;Copy</source>
         <translation>&amp;Kopiraj</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="592"/>
+        <location filename="../mainwindow.cpp" line="604"/>
         <source>Image data is invalid</source>
         <translation>Podatki slike so neveljavni</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="599"/>
+        <location filename="../mainwindow.cpp" line="611"/>
         <source>Not supported mimedata: %1</source>
         <translation>Ni podprtih podatkov mime: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="731"/>
-        <location filename="../mainwindow.cpp" line="748"/>
-        <location filename="../mainwindow.cpp" line="755"/>
-        <location filename="../mainwindow.cpp" line="785"/>
+        <location filename="../mainwindow.cpp" line="743"/>
+        <location filename="../mainwindow.cpp" line="760"/>
+        <location filename="../mainwindow.cpp" line="767"/>
+        <location filename="../mainwindow.cpp" line="797"/>
         <source>Save As</source>
         <translation>Shrani kot</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="731"/>
+        <location filename="../mainwindow.cpp" line="743"/>
         <source>No image is currently open.</source>
         <translation>Trenutno ni odprta nobena slika.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="743"/>
+        <location filename="../mainwindow.cpp" line="755"/>
         <source>%1 Image (*.%2)</source>
         <translation>Slika %1 (*.%2)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="749"/>
+        <location filename="../mainwindow.cpp" line="761"/>
         <source>No supported image formats are available.</source>
         <translation>Nobenih podprtih formatov slik ni na razpolago.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="786"/>
+        <location filename="../mainwindow.cpp" line="798"/>
         <source>Failed to save image: %1</source>
         <translation>Shranjevanje slike ni uspelo: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="875"/>
+        <location filename="../mainwindow.cpp" line="896"/>
         <source>Image From Clipboard</source>
         <translation>Slika iz odložišča</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="893"/>
+        <location filename="../mainwindow.cpp" line="914"/>
         <source>Are you sure you want to move &quot;%1&quot; to recycle bin?</source>
         <translation>Ali ste prepričani, da želite premakniti &quot;%1&quot; v koš?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="897"/>
+        <location filename="../mainwindow.cpp" line="918"/>
         <source>Failed to move file to trash</source>
         <translation>Datoteke ni bilo mogoče premakniti v koš</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="898"/>
+        <location filename="../mainwindow.cpp" line="919"/>
         <source>Move to trash failed, it might caused by file permission issue, file system limitation, or platform limitation.</source>
         <translation>Premik v koš ni uspel. Morda je vzrok težava z dovoljenji za datoteke, omejitev datotečnega sistema ali omejitev platforme.</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="108"/>
+        <location filename="../actionmanager.cpp" line="114"/>
         <source>Copy as Raster &amp;Image</source>
         <translation>Kopiraj P&amp;ixmapo</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="109"/>
+        <location filename="../actionmanager.cpp" line="115"/>
         <source>Copy &amp;File Path</source>
         <translation>Kopiraj &amp;pot datoteke</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="127"/>
+        <location filename="../actionmanager.cpp" line="133"/>
         <source>Properties</source>
         <translation>Lastnosti</translation>
     </message>
     <message>
+        <location filename="../actionmanager.cpp" line="118"/>
         <location filename="../aboutdialog.cpp" line="41"/>
-        <location filename="../actionmanager.cpp" line="112"/>
         <source>Stay on Top</source>
         <translation>Ostani na vrhu</translation>
     </message>
     <message>
+        <location filename="../actionmanager.cpp" line="119"/>
         <location filename="../aboutdialog.cpp" line="44"/>
-        <location filename="../actionmanager.cpp" line="113"/>
         <source>Lock Mode</source>
         <translation>Zaščiten način</translation>
     </message>
     <message>
+        <location filename="../actionmanager.cpp" line="120"/>
         <location filename="../aboutdialog.cpp" line="47"/>
-        <location filename="../actionmanager.cpp" line="114"/>
         <source>Keep Transformation</source>
         <comment>The &apos;transformation&apos; means the flip/rotation status that currently applied to the image view</comment>
         <translation>Ohrani transformacijo</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="92"/>
+        <location filename="../actionmanager.cpp" line="98"/>
         <source>Zoom In</source>
         <translation>Povečaj</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="88"/>
+        <location filename="../actionmanager.cpp" line="93"/>
         <source>Save &amp;As...</source>
         <translation>Shrani &amp;kot...</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="93"/>
+        <location filename="../actionmanager.cpp" line="96"/>
+        <source>Actual Size / Fit to View</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../actionmanager.cpp" line="99"/>
         <source>Zoom Out</source>
         <translation>Pomanjšaj</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="101"/>
+        <location filename="../actionmanager.cpp" line="107"/>
         <source>Pause/Resume Animation</source>
         <translation>Začasna ustavitev/nadaljevanje animacije</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="102"/>
+        <location filename="../actionmanager.cpp" line="108"/>
         <source>Next Animation Frame</source>
         <translation>Animacija Pojdi na naslednji okvir</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="104"/>
+        <location filename="../actionmanager.cpp" line="110"/>
         <source>Flip &amp;Horizontally</source>
         <translation>Obrni &amp;vodoravno</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="105"/>
+        <location filename="../actionmanager.cpp" line="111"/>
+        <location filename="../actionmanager.cpp" line="144"/>
         <source>Fit to View</source>
         <translation>Prilagodi pogledu</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="106"/>
+        <location filename="../actionmanager.cpp" line="112"/>
         <source>Fit to Width</source>
         <translation>Prilagodi širini</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="107"/>
+        <location filename="../actionmanager.cpp" line="113"/>
         <source>Fit Long Image</source>
         <translation>Prilagodi dolgi sliki</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="110"/>
+        <location filename="../actionmanager.cpp" line="116"/>
         <source>&amp;Paste</source>
         <translation>&amp;Prilepi</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="94"/>
+        <location filename="../actionmanager.cpp" line="100"/>
         <source>Toggle Checkerboard</source>
         <translation>Preklopi šahovnico</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="87"/>
+        <location filename="../actionmanager.cpp" line="92"/>
         <source>&amp;Open...</source>
         <translation>&amp;Odpri...</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="90"/>
+        <location filename="../actionmanager.cpp" line="95"/>
+        <location filename="../actionmanager.cpp" line="145"/>
         <source>Actual Size</source>
         <translation>Dejanska velikost</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="91"/>
+        <location filename="../actionmanager.cpp" line="97"/>
         <source>Toggle Maximize</source>
         <translation>Preklopi maksimiranje</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="95"/>
+        <location filename="../actionmanager.cpp" line="101"/>
         <source>Rotate Clockwise</source>
         <translation>Zavrti desno</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="96"/>
+        <location filename="../actionmanager.cpp" line="102"/>
         <source>Rotate Counterclockwise</source>
         <translation>Zavrti levo</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="98"/>
+        <location filename="../actionmanager.cpp" line="104"/>
         <source>Previous Image</source>
         <translation>Prejšnja slika</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="99"/>
+        <location filename="../actionmanager.cpp" line="105"/>
         <source>Next Image</source>
         <translation>Naslednja slika</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="111"/>
-        <location filename="../mainwindow.cpp" line="892"/>
+        <location filename="../mainwindow.cpp" line="913"/>
+        <location filename="../actionmanager.cpp" line="117"/>
         <source>Move to Trash</source>
         <translation>Premakni v koš</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="115"/>
+        <location filename="../actionmanager.cpp" line="121"/>
         <source>Configure...</source>
         <translation>Konfiguriraj...</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="116"/>
+        <location filename="../actionmanager.cpp" line="122"/>
         <source>Help</source>
         <translation>Pomoč</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="119"/>
+        <location filename="../actionmanager.cpp" line="125"/>
         <source>Show in File Explorer</source>
         <comment>File Explorer is the name of explorer.exe under Windows</comment>
         <translation>Prikaži v Raziskovalcu</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="125"/>
+        <location filename="../actionmanager.cpp" line="131"/>
         <source>Show in Directory</source>
         <translation>Prikaži v imeniku</translation>
     </message>
     <message>
-        <location filename="../actionmanager.cpp" line="128"/>
+        <location filename="../actionmanager.cpp" line="134"/>
         <source>Quit</source>
         <translation>Izhod</translation>
     </message>
@@ -749,161 +756,186 @@
 <context>
     <name>SettingsDialog</name>
     <message>
-        <location filename="../settingsdialog.cpp" line="35"/>
+        <location filename="../settingsdialog.cpp" line="42"/>
         <source>Settings</source>
         <translation>Nastavitve</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="43"/>
+        <location filename="../settingsdialog.cpp" line="50"/>
         <source>Options</source>
         <translation>Možnosti</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="55"/>
+        <location filename="../settingsdialog.cpp" line="54"/>
+        <source>Checkerboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../settingsdialog.cpp" line="66"/>
         <source>Shortcuts</source>
         <translation>Bližnjice</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="65"/>
+        <location filename="../settingsdialog.cpp" line="76"/>
         <source>Editing shortcuts for action &quot;%1&quot;:</source>
         <translation>Urejanje bližnjic za dejanje &quot;%1&quot;:</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="74"/>
+        <location filename="../settingsdialog.cpp" line="85"/>
         <source>Failed to set shortcuts</source>
         <translation>Nastavitev bližnjic ni uspela</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="75"/>
+        <location filename="../settingsdialog.cpp" line="86"/>
         <source>Please check if these shortcuts are assigned to other actions.</source>
         <translation>Preverite, ali so bližnjice podvojene z obstoječimi bližnjicami.</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="82"/>
+        <location filename="../settingsdialog.cpp" line="93"/>
         <source>Do nothing</source>
         <translation>Ne naredi ničesar</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="83"/>
+        <location filename="../settingsdialog.cpp" line="94"/>
         <source>Close the window</source>
         <translation>Zapri okno</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="84"/>
+        <location filename="../settingsdialog.cpp" line="95"/>
         <source>Toggle maximize</source>
         <translation>Preklopi maksimiranje</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="85"/>
+        <location filename="../settingsdialog.cpp" line="96"/>
         <source>Toggle fullscreen</source>
         <translation>Preklopi celozaslonski način</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="89"/>
+        <location filename="../settingsdialog.cpp" line="97"/>
+        <source>Minimize</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../settingsdialog.cpp" line="101"/>
         <source>Zoom in and out</source>
         <translation>Povečava in pomanjšava</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="90"/>
+        <location filename="../settingsdialog.cpp" line="102"/>
         <source>View next or previous item</source>
         <translation>Ogled naslednjega ali prejšnjega elementa</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="94"/>
+        <location filename="../settingsdialog.cpp" line="106"/>
         <source>Auto</source>
         <translation>Samodejna velikost</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="95"/>
+        <location filename="../settingsdialog.cpp" line="107"/>
         <source>Maximized</source>
         <translation>Maksimizirano</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="96"/>
+        <location filename="../settingsdialog.cpp" line="108"/>
         <source>Windowed</source>
         <translation>Okenski način</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="100"/>
+        <location filename="../settingsdialog.cpp" line="112"/>
         <source>Round (Integer scaling)</source>
         <comment>This option means round up for .5 and above</comment>
         <translation>Zaokroženo (celoštevilsko skaliranje)</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="101"/>
+        <location filename="../settingsdialog.cpp" line="113"/>
         <source>Ceil (Integer scaling)</source>
         <comment>This option means always round up</comment>
         <translation>Zaokroževanje navzgor (celoštevilsko skaliranje)</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="102"/>
+        <location filename="../settingsdialog.cpp" line="114"/>
         <source>Floor (Integer scaling)</source>
         <comment>This option means always round down</comment>
         <translation>Zaokroževanje navzdol (celoštevilsko skaliranje)</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="103"/>
+        <location filename="../settingsdialog.cpp" line="115"/>
         <source>Follow system (Fractional scaling)</source>
         <comment>This option means don&apos;t round</comment>
         <translation>Sledi sistemu (delno skaliranje)</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="126"/>
+        <location filename="../settingsdialog.cpp" line="138"/>
         <source>Stay on top by default</source>
         <translation>Ostani na vrhu pri zagonu</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="127"/>
+        <location filename="../settingsdialog.cpp" line="139"/>
         <source>Use built-in window closing animation</source>
         <translation>Uporabi vgrajeno animacijo zapiranja okna</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="128"/>
+        <location filename="../settingsdialog.cpp" line="140"/>
         <source>Show title bar</source>
         <translation>Pokaži naslovno vrstico</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="129"/>
+        <location filename="../settingsdialog.cpp" line="141"/>
         <source>Show bird&apos;s-eye view</source>
         <translation>Prikaži ptičjo perspektivo</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="130"/>
+        <location filename="../settingsdialog.cpp" line="148"/>
         <source>Use light-colored checkerboard</source>
         <translation>Uporabite svetlo šahovnico</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="131"/>
+        <location filename="../settingsdialog.cpp" line="142"/>
         <source>Loop the loaded gallery</source>
         <translation>Ponavljaj naloženo galerijo</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="132"/>
+        <location filename="../settingsdialog.cpp" line="143"/>
         <source>Automatically fit long images</source>
         <translation>Samodejni način dolge slike</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="133"/>
+        <location filename="../settingsdialog.cpp" line="144"/>
         <source>Limit SVG support to SVG Tiny 1.2</source>
         <translation>Omeji podporo za SVG na SVG Tiny 1.2</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="134"/>
+        <location filename="../settingsdialog.cpp" line="155"/>
+        <source>Reset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../settingsdialog.cpp" line="177"/>
+        <source>Light checkerboard colors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../settingsdialog.cpp" line="179"/>
+        <source>Dark checkerboard colors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../settingsdialog.cpp" line="182"/>
         <source>Double-click behavior</source>
         <translation>Obnašanje dvojnega klika</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="135"/>
+        <location filename="../settingsdialog.cpp" line="183"/>
         <source>Mouse wheel behavior</source>
         <translation>Obnašanje miškinega kolesca</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="136"/>
+        <location filename="../settingsdialog.cpp" line="184"/>
         <source>Default window state</source>
         <translation>Privzeta velikost okna</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="137"/>
+        <location filename="../settingsdialog.cpp" line="185"/>
         <source>HiDPI scale factor rounding policy</source>
         <translation>Politika zaokroževanja faktorja merila HiDPI</translation>
     </message>
