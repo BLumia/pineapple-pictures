@@ -1024,7 +1024,11 @@ void MainWindow::on_actionOpenWith_triggered()
 
     const auto path = QDir::toNativeSeparators(fileInfo.absoluteFilePath()).toStdWString();
     const OPENASINFO info{path.c_str(), nullptr, OAIF_EXEC};
-    SHOpenWithDialog(reinterpret_cast<HWND>(winId()), &info);
+    const HRESULT result = SHOpenWithDialog(reinterpret_cast<HWND>(winId()), &info);
+    if (FAILED(result) && result != HRESULT_FROM_WIN32(ERROR_CANCELLED) && result != E_ABORT) {
+        QMessageBox::warning(this, m_am->actionOpenWith->text(),
+                             tr("Could not open the image with another application."));
+    }
 }
 #endif // Q_OS_WIN
 

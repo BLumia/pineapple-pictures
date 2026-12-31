@@ -278,6 +278,11 @@
         <translation>无法移动文件至回收站</translation>
     </message>
     <message>
+        <location filename="../mainwindow.cpp" line="1030"/>
+        <source>Could not open the image with another application.</source>
+        <translation>无法使用其他应用程序打开此图像。</translation>
+    </message>
+    <message>
         <location filename="../mainwindow.cpp" line="919"/>
         <source>Move to trash failed, it might caused by file permission issue, file system limitation, or platform limitation.</source>
         <translation>移至回收站失败，这可能由文件权限、文件系统或平台限制导致。</translation>
@@ -428,6 +433,11 @@
         <location filename="../actionmanager.cpp" line="122"/>
         <source>Help</source>
         <translation>帮助</translation>
+    </message>
+    <message>
+        <location filename="../actionmanager.cpp" line="127"/>
+        <source>Open With...</source>
+        <translation>打开方式...</translation>
     </message>
     <message>
         <location filename="../actionmanager.cpp" line="125"/>
