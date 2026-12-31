@@ -41,6 +41,11 @@
 #include <QMessageBox>
 #include <QImageWriter>
 
+#ifdef Q_OS_WIN
+#include <qt_windows.h>
+#include <shlobj.h>
+#endif // Q_OS_WIN
+
 #ifdef HAVE_QTDBUS
 #include <QDBusInterface>
 #include <QDBusConnectionInterface>
@@ -557,6 +562,9 @@ void MainWindow::contextMenuEvent(QContextMenuEvent *event)
         menu->addSeparator();
         if (currentFileUrl.isLocalFile()) {
             menu->addAction(trash);
+#ifdef Q_OS_WIN
+            menu->addAction(m_am->actionOpenWith);
+#endif // Q_OS_WIN
             menu->addAction(m_am->actionLocateInFileManager);
         }
         menu->addAction(propertiesAction);
@@ -1004,6 +1012,21 @@ void MainWindow::on_actionProperties_triggered()
     ad->exec();
     ad->deleteLater();
 }
+
+#ifdef Q_OS_WIN
+void MainWindow::on_actionOpenWith_triggered()
+{
+    const QUrl url = currentImageFileUrl();
+    if (!url.isLocalFile()) return;
+
+    const QFileInfo fileInfo(url.toLocalFile());
+    if (!fileInfo.isFile()) return;
+
+    const auto path = QDir::toNativeSeparators(fileInfo.absoluteFilePath()).toStdWString();
+    const OPENASINFO info{path.c_str(), nullptr, OAIF_EXEC};
+    SHOpenWithDialog(reinterpret_cast<HWND>(winId()), &info);
+}
+#endif // Q_OS_WIN
 
 void MainWindow::on_actionLocateInFileManager_triggered()
 {
