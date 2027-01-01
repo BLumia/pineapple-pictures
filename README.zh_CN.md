@@ -67,6 +67,18 @@ $ cmake --build . # 如果你使用 Makefile 作为 CMake 生成器，也可以�
 
 在 Windows、Linux 以及 macOS 系统均可构建此应用，其它有移植 Qt 支持的平台也可能可以进行构建。若要了解一些平台相关的构建指引，请参阅[相关的 Wiki 页面](https://github.com/BLumia/pineapple-pictures/wiki/Platform-Specific-Build-Instructions)。
 
+### 生成 Windows 安装包（可选）
+
+按 [Windows CI 的配置](.github/workflows/build.yml)准备构建环境，并将 NSIS 3 的 `makensis` 加入 `PATH`。在仓库根目录依次运行以下命令，将应用部署到干净的 `install-msvc/bin` 目录后再打包。
+
+```powershell
+./.github/scripts/build.ps1
+./.github/scripts/build.ps1 -Deploy
+cpack --config build-msvc/CPackConfig.cmake -G NSIS -B build-msvc
+```
+
+生成的安装包位于 `build-msvc`，包含部署目录中的所有文件，包括运行库、图像格式插件和文件关联工具。仅运行 `cmake --install` 会缺少这些依赖。请勿在部署目录中存放个人文件。如果其中有便携模式使用的 `data` 目录，CPack 会停止打包。默认的压缩包格式保持不变。
+
 ## 许可协议
 
 菠萝看图整体使用 MIT 协议进行发布。项目所随的部分源文件可能具备不同但与之兼容的许可协议。
