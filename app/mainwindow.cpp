@@ -158,6 +158,25 @@ MainWindow::MainWindow(QWidget *parent)
     connect(m_pm->model(), &PlaylistModel::modelReset, this, std::bind(&MainWindow::galleryCurrent, this, false, false));
     connect(m_pm, &PlaylistManager::currentIndexChanged, this, std::bind(&MainWindow::galleryCurrent, this, true, false));
 
+    // Wait until navigation settles before speculatively reading adjacent files.
+    auto *preloadTimer = new QTimer(this);
+    preloadTimer->setSingleShot(true);
+    preloadTimer->setInterval(100);
+    auto schedulePreload = [preloadTimer]() { preloadTimer->start(); };
+    connect(m_pm, &PlaylistManager::currentIndexChanged, this, schedulePreload);
+    connect(m_pm, &PlaylistManager::totalCountChanged, this, schedulePreload);
+    connect(preloadTimer, &QTimer::timeout, this, [this]() {
+        QStringList paths;
+        if (m_pm->totalCount() > 1 && m_pm->curIndex().isValid()) {
+            const bool loop = Settings::instance()->loopGallery();
+            if (loop || !m_pm->isLastIndex()) paths << m_pm->localFileByIndex(m_pm->nextIndex());
+            if (loop || !m_pm->isFirstIndex()) paths << m_pm->localFileByIndex(m_pm->previousIndex());
+            paths.removeAll(m_pm->localFileByIndex(m_pm->curIndex()));
+            paths.removeDuplicates();
+        }
+        m_graphicsView->preloadImages(paths);
+    });
+
     connect(m_fileSystemWatcher, &QFileSystemWatcher::fileChanged, this, [this](){
         QTimer::singleShot(500, this, std::bind(&MainWindow::galleryCurrent, this, false, true));
     });

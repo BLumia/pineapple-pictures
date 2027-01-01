@@ -5,6 +5,8 @@
 #ifndef GRAPHICSVIEW_H
 #define GRAPHICSVIEW_H
 
+#include "imagepreloader.h"
+
 #include <QGraphicsView>
 #include <QUrl>
 
@@ -15,6 +17,7 @@ class GraphicsView : public QGraphicsView
 public:
     GraphicsView(QWidget *parent = nullptr);
 
+    void preloadImages(const QStringList &paths);
     void showFileFromPath(const QString &filePath);
 
     void showImage(const QPixmap &pixmap);
@@ -85,6 +88,7 @@ private:
     // the one chosen in the settings (Shift + toggle)
     bool m_checkerboardInvertColor = false;
     bool m_firstUserMediaLoaded = false;
+    ImagePreloader m_preloader;
 };
 
 #endif // GRAPHICSVIEW_H

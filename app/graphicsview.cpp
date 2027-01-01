@@ -14,6 +14,7 @@
 #include <QMimeData>
 #include <QImageReader>
 #include <QStyleOptionGraphicsItem>
+#include <utility>
 
 GraphicsView::GraphicsView(QWidget *parent)
     : QGraphicsView (parent)
@@ -28,6 +29,9 @@ GraphicsView::GraphicsView(QWidget *parent)
     setAcceptDrops(false);
     setCheckerboardEnabled(false);
 
+    // Set the process-wide limit before any background reads start.
+    QImageReader::setAllocationLimit(0);
+
     connect(Settings::instance(), &Settings::checkerboardAppearanceChanged, this, [this](){
         updateCheckerboardBrush();
     });
@@ -36,17 +40,33 @@ GraphicsView::GraphicsView(QWidget *parent)
     connect(verticalScrollBar(), &QScrollBar::valueChanged, this, &GraphicsView::viewportRectChanged);
 }
 
+void GraphicsView::preloadImages(const QStringList &paths)
+{
+    m_preloader.preload(paths);
+}
+
 void GraphicsView::showFileFromPath(const QString &filePath)
 {
     emit navigatorViewRequired(false, transform());
 
-    if (filePath.endsWith(".svg")) {
+    auto displayImage = [this](QImage image) {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+        if (image.format() == QImage::Format_CMYK8888) {
+            image.convertToColorSpace(QColorSpace::SRgb);
+        }
+#endif
+        image.setDevicePixelRatio(devicePixelRatioF());
+        showImage(image);
+    };
+
+    if (QImage image = m_preloader.take(filePath); !image.isNull()) {
+        displayImage(std::move(image));
+    } else if (filePath.endsWith(".svg")) {
         showSvg(filePath);
     } else {
         QImageReader imageReader(filePath);
         imageReader.setAutoTransform(true);
         imageReader.setDecideFormatFromContent(true);
-        imageReader.setAllocationLimit(0);
 
         // Since if the image format / plugin does not support this feature, imageFormat() will returns an invalid format.
         // So we cannot use imageFormat() and check if it returns QImage::Format_Invalid to detect if we support the file.
@@ -63,11 +83,7 @@ void GraphicsView::showFileFromPath(const QString &filePath)
             if (img.isNull()) {
                 showText(tr("Image data is invalid or currently unsupported"));
             } else {
-                if (img.format() == QImage::Format_CMYK8888) {
-                    img.convertToColorSpace(QColorSpace::SRgb);
-                }
-                img.setDevicePixelRatio(devicePixelRatioF());
-                showImage(img);
+                displayImage(std::move(img));
             }
 #else
             QPixmap && pixmap = QPixmap::fromImageReader(&imageReader);
