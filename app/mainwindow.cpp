@@ -125,6 +125,10 @@ MainWindow::MainWindow(QWidget *parent)
     m_nextButton->setVisible(false);
     m_nextButton->setOpacity(0, false);
 
+    connect(m_graphicsView, &GraphicsView::previousImageRequested,
+            this, &MainWindow::galleryPrev);
+    connect(m_graphicsView, &GraphicsView::nextImageRequested,
+            this, &MainWindow::galleryNext);
     connect(m_prevButton, &QAbstractButton::clicked,
             this, &MainWindow::galleryPrev);
     connect(m_nextButton, &QAbstractButton::clicked,
