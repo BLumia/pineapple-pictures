@@ -445,19 +445,27 @@ bool GraphicsView::viewportEvent(QEvent *event)
     auto *gestures = static_cast<QGestureEvent *>(event);
     if (auto *pinch = static_cast<QPinchGesture *>(gestures->gesture(Qt::PinchGesture))) {
         if (pinch->state() == Qt::GestureStarted || pinch->state() == Qt::GestureUpdated) {
+            // Qt's native macOS recognizer already reports a widget-local center.
+#if defined(Q_OS_MACOS)
+            const QPoint center = pinch->centerPoint().toPoint();
+#else
             const QPoint center = viewport()->mapFromGlobal(pinch->centerPoint()).toPoint();
+#endif
             if (pinch->state() == Qt::GestureStarted) {
                 m_pinchAnchor = mapToScene(center);
             }
-            const qreal factor = pinch->scaleFactor();
-            if (qIsFinite(factor) && factor > 0 && !qFuzzyCompare(factor, 1.0)) {
-                zoomView(qMin(factor, 1000.0 / scaleFactor()));
+            // A 1.25x button zoom can already have taken us above the limit.
+            const qreal maxFactor = qMax<qreal>(1, 1000.0 / scaleFactor());
+            const qreal factor = qMin(pinch->scaleFactor(), maxFactor);
+            if (pinch->changeFlags().testFlag(QPinchGesture::ScaleFactorChanged)
+                && qIsFinite(pinch->scaleFactor()) && factor > 0 && !qFuzzyCompare(factor, 1.0)) {
+                zoomView(factor);
                 // Keep the image under the fingers, independent of the mouse position.
                 centerOn(m_pinchAnchor + mapToScene(viewport()->rect().center()) - mapToScene(center));
             }
         } else if (pinch->state() == Qt::GestureFinished) {
             // Snap to quarter turns only after the fingers leave the screen.
-            const int turns = qRound(pinch->totalRotationAngle() / 90.0) % 4;
+            const int turns = qRound(pinch->rotationAngle() / 90.0) % 4;
             if (turns != 0) {
                 for (int i = 0; i < qAbs(turns); ++i) {
                     rotateView(turns > 0);
