@@ -42,6 +42,7 @@ set (PPIC_CPP_FILES
     app/mainwindow.cpp
     app/actionmanager.cpp
     app/graphicsview.cpp
+    app/imagepreloader.cpp
     app/graphicsscene.cpp
     app/bottombuttongroup.cpp
     app/titlebar.cpp
@@ -65,6 +66,7 @@ set (PPIC_HEADER_FILES
     app/mainwindow.h
     app/actionmanager.h
     app/graphicsview.h
+    app/imagepreloader.h
     app/graphicsscene.h
     app/bottombuttongroup.h
     app/titlebar.h
