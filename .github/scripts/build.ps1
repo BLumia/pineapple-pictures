@@ -1,5 +1,6 @@
 param(
-    [switch]$Deploy
+    [switch]$Deploy,
+    [string]$DeployPrefix = "install-msvc"
 )
 
 $ErrorActionPreference = "Stop"
@@ -43,7 +44,7 @@ $passocVersion = "1.1.0"                  # pineapple-assoc-manager release ship
 
 #region Deploy
 if ($Deploy) {
-    $binaryPath = Join-Path $PWD.Path "install-msvc\bin\ppic.exe"
+    $binaryPath = Join-Path (Resolve-Path -LiteralPath $DeployPrefix).Path "bin\ppic.exe"
     if (-not (Test-Path -Path $binaryPath)) {
         throw "Binary not found: $binaryPath. Please build the project first."
     }

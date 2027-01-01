@@ -69,15 +69,14 @@ It's possible to build it under Windows, Linux, macOS, and maybe other desktop p
 
 ### Windows installer (optional)
 
-Use the [Windows CI build environment](.github/workflows/build.yml) with NSIS 3 (`makensis` on `PATH`). From the repository root, build and deploy to a clean `install-msvc/bin` directory, then run CPack:
+Use the [Windows CI build environment](.github/workflows/build.yml) with CPack 3.19 or newer, PowerShell 7 (`pwsh`) and NSIS 3 (`makensis`) on `PATH`. Run these commands from the repository root.
 
 ```powershell
 ./.github/scripts/build.ps1
-./.github/scripts/build.ps1 -Deploy
-cpack --config build-msvc/CPackConfig.cmake -G NSIS -B build-msvc
+cpack --config build-msvc/CPackConfig.cmake -C Release -G NSIS -B build-msvc
 ```
 
-The installer in `build-msvc` includes the entire deployment directory, including runtime DLLs, image plugins and the file association helper. A plain `cmake --install` leaves out those dependencies. Keep personal files out of this directory. CPack rejects a portable `data` directory. The default archive format is unchanged.
+CPack installs the Release build into a fresh staging directory and runs the Windows deployment script there to include runtime DLLs, image plugins and the file association helper. The installer is written to `build-msvc`. Files in `install-msvc` are left alone. When upgrading, accept the prompt to uninstall the previous version first so files dropped by the new package are removed. The default archive format is unchanged.
 
 ## License
 
