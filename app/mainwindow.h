@@ -107,9 +107,7 @@ private slots:
     void on_actionSettings_triggered();
     void on_actionHelp_triggered();
     void on_actionProperties_triggered();
-#ifdef Q_OS_WIN
     void on_actionOpenWith_triggered();
-#endif // Q_OS_WIN
     void on_actionLocateInFileManager_triggered();
     void on_actionQuitApp_triggered();
 

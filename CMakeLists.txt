@@ -14,6 +14,12 @@ option (TRANSLATION_RESOURCE_EMBEDDING "Embedding .qm translation files inside r
 
 set (CMAKE_CXX_STANDARD 17)
 set (CMAKE_CXX_STANDARD_REQUIRED ON)
+if (APPLE)
+    # Objective-C++ is used for the desktop shell interactions, see app/platformutil_mac.mm.
+    enable_language(OBJCXX)
+    set (CMAKE_OBJCXX_STANDARD 17)
+    set (CMAKE_OBJCXX_STANDARD_REQUIRED ON)
+endif ()
 set (CMAKE_AUTOMOC ON)
 set (CMAKE_AUTORCC ON)
 
@@ -60,6 +66,18 @@ set (PPIC_CPP_FILES
     app/fileopeneventhandler.cpp
 )
 
+# Desktop shell interactions ("Open With...", showing files in the file manager). One
+# implementation per platform, so the shared sources don't need platform ifdefs for these.
+set_source_files_properties(app/platformutil_mac.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+if (WIN32)
+    list (APPEND PPIC_CPP_FILES app/platformutil_win.cpp)
+elseif (APPLE)
+    list (APPEND PPIC_CPP_FILES app/platformutil_mac.mm)
+elseif (UNIX)
+    # Linux, and the fallback for other desktop Unixes.
+    list (APPEND PPIC_CPP_FILES app/platformutil_linux.cpp)
+endif ()
+
 set (PPIC_HEADER_FILES
     app/framelesswindow.h
     app/mainwindow.h
@@ -81,6 +99,7 @@ set (PPIC_HEADER_FILES
     app/playlistmanager.h
     app/shortcutedit.h
     app/fileopeneventhandler.h
+    app/platformutil.h
 )
 
 set (PPIC_QRC_FILES
@@ -124,6 +143,11 @@ endif()
 target_sources(${EXE_NAME} PRIVATE ${PPIC_QM_FILES})
 
 target_link_libraries (${EXE_NAME} Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Svg Qt${QT_VERSION_MAJOR}::SvgWidgets)
+
+if (APPLE)
+    # Used by app/platformutil_mac.mm.
+    target_link_libraries (${EXE_NAME} "-framework AppKit" "-framework UniformTypeIdentifiers")
+endif ()
 
 if (exiv2_FOUND)
     if(NOT TARGET Exiv2::exiv2lib AND TARGET exiv2lib)

@@ -764,6 +764,29 @@
     </message>
 </context>
 <context>
+    <name>PlatformUtil</name>
+    <message>
+        <location filename="../platformutil_mac.mm" line="106"/>
+        <source>Recommended Applications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../platformutil_mac.mm" line="107"/>
+        <source>All Applications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../platformutil_mac.mm" line="122"/>
+        <source>Open With</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../platformutil_mac.mm" line="123"/>
+        <source>Choose an application to open the document “%1”.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>SettingsDialog</name>
     <message>
         <location filename="../settingsdialog.cpp" line="42"/>

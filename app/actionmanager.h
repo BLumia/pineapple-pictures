@@ -62,9 +62,7 @@ public:
     QAction *actionToggleAvoidResetTransform;
     QAction *actionSettings;
     QAction *actionHelp;
-#ifdef Q_OS_WIN
     QAction *actionOpenWith;
-#endif // Q_OS_WIN
     QAction *actionLocateInFileManager;
     QAction *actionProperties;
     QAction *actionQuitApp;

@@ -70,9 +70,7 @@ void ActionManager::setupAction(MainWindow *mainWindow)
     CREATE_NEW_ACTION(mainWindow, actionToggleAvoidResetTransform);
     CREATE_NEW_ACTION(mainWindow, actionSettings);
     CREATE_NEW_THEMEICON_ACTION(mainWindow, actionHelp, system-help);
-#ifdef Q_OS_WIN
     CREATE_NEW_ACTION(mainWindow, actionOpenWith);
-#endif // Q_OS_WIN
     CREATE_NEW_THEMEICON_ACTION(mainWindow, actionLocateInFileManager, system-file-manager);
     CREATE_NEW_THEMEICON_ACTION(mainWindow, actionProperties, document-properties);
     CREATE_NEW_ACTION(mainWindow, actionQuitApp);
@@ -123,8 +121,8 @@ void ActionManager::retranslateUi(MainWindow *mainWindow)
     actionToggleAvoidResetTransform->setText(QCoreApplication::translate("MainWindow", "Keep Transformation", "The 'transformation' means the flip/rotation status that currently applied to the image view"));
     actionSettings->setText(QCoreApplication::translate("MainWindow", "Configure...", nullptr));
     actionHelp->setText(QCoreApplication::translate("MainWindow", "Help", nullptr));
-#ifdef Q_OS_WIN
     actionOpenWith->setText(QCoreApplication::translate("MainWindow", "Open With...", nullptr));
+#ifdef Q_OS_WIN
     actionLocateInFileManager->setText(
         QCoreApplication::translate(
             "MainWindow", "Show in File Explorer",

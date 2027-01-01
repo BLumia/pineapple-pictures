@@ -17,6 +17,7 @@
 #include "metadatadialog.h"
 #include "actionmanager.h"
 #include "playlistmanager.h"
+#include "platformutil.h"
 
 #include <QMouseEvent>
 #include <QMovie>
@@ -36,20 +37,8 @@
 #include <QFileSystemWatcher>
 #include <QStandardPaths>
 #include <QStringBuilder>
-#include <QProcess>
-#include <QDesktopServices>
 #include <QMessageBox>
 #include <QImageWriter>
-
-#ifdef Q_OS_WIN
-#include <qt_windows.h>
-#include <shlobj.h>
-#endif // Q_OS_WIN
-
-#ifdef HAVE_QTDBUS
-#include <QDBusInterface>
-#include <QDBusConnectionInterface>
-#endif // HAVE_QTDBUS
 
 using namespace Qt::Literals::StringLiterals;
 
@@ -562,9 +551,9 @@ void MainWindow::contextMenuEvent(QContextMenuEvent *event)
         menu->addSeparator();
         if (currentFileUrl.isLocalFile()) {
             menu->addAction(trash);
-#ifdef Q_OS_WIN
-            menu->addAction(m_am->actionOpenWith);
-#endif // Q_OS_WIN
+            if (PlatformUtil::isOpenWithSupported()) {
+                menu->addAction(m_am->actionOpenWith);
+            }
             menu->addAction(m_am->actionLocateInFileManager);
         }
         menu->addAction(propertiesAction);
@@ -1013,7 +1002,6 @@ void MainWindow::on_actionProperties_triggered()
     ad->deleteLater();
 }
 
-#ifdef Q_OS_WIN
 void MainWindow::on_actionOpenWith_triggered()
 {
     const QUrl url = currentImageFileUrl();
@@ -1022,49 +1010,24 @@ void MainWindow::on_actionOpenWith_triggered()
     const QFileInfo fileInfo(url.toLocalFile());
     if (!fileInfo.isFile()) return;
 
-    const auto path = QDir::toNativeSeparators(fileInfo.absoluteFilePath()).toStdWString();
-    const OPENASINFO info{path.c_str(), nullptr, OAIF_EXEC};
-    const HRESULT result = SHOpenWithDialog(reinterpret_cast<HWND>(winId()), &info);
-    if (FAILED(result) && result != HRESULT_FROM_WIN32(ERROR_CANCELLED) && result != E_ABORT) {
+    switch (PlatformUtil::openWith(this, url)) {
+    case PlatformUtil::OpenWithResult::Failed:
         QMessageBox::warning(this, m_am->actionOpenWith->text(),
                              tr("Could not open the image with another application."));
+        break;
+    case PlatformUtil::OpenWithResult::Ok:
+    case PlatformUtil::OpenWithResult::Cancelled:
+    case PlatformUtil::OpenWithResult::NotSupported:
+        break;
     }
 }
-#endif // Q_OS_WIN
 
 void MainWindow::on_actionLocateInFileManager_triggered()
 {
-    QUrl currentFileUrl = currentImageFileUrl();
+    const QUrl currentFileUrl = currentImageFileUrl();
     if (!currentFileUrl.isValid()) return;
 
-    QFileInfo fileInfo(currentFileUrl.toLocalFile());
-    if (!fileInfo.exists()) return;
-
-    QUrl && folderUrl = QUrl::fromLocalFile(fileInfo.absolutePath());
-
-#ifdef Q_OS_WIN
-    QProcess::startDetached("explorer", QStringList() << "/select," << QDir::toNativeSeparators(fileInfo.absoluteFilePath()));
-#elif defined(Q_OS_LINUX) and defined(HAVE_QTDBUS)
-    // Use https://www.freedesktop.org/wiki/Specifications/file-manager-interface/ if possible
-    const QDBusConnectionInterface * dbusIface = QDBusConnection::sessionBus().interface();
-    if (!dbusIface || !dbusIface->isServiceRegistered(QLatin1String("org.freedesktop.FileManager1"))) {
-        QDesktopServices::openUrl(folderUrl);
-        return;
-    }
-    QDBusInterface fm1Iface(u"org.freedesktop.FileManager1"_s,
-                            u"/org/freedesktop/FileManager1"_s,
-                            u"org.freedesktop.FileManager1"_s);
-    fm1Iface.setTimeout(1000);
-    fm1Iface.callWithArgumentList(QDBus::Block, "ShowItems", {
-                                      QStringList{currentFileUrl.toString()},
-                                      QString()
-                                  });
-    if (fm1Iface.lastError().isValid()) {
-        QDesktopServices::openUrl(folderUrl);
-    }
-#else
-    QDesktopServices::openUrl(folderUrl);
-#endif // Q_OS_WIN
+    PlatformUtil::showInFileManager(currentFileUrl);
 }
 
 void MainWindow::on_actionQuitApp_triggered()
