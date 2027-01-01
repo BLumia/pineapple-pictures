@@ -9,7 +9,11 @@
 
 #include <QDebug>
 #include <QColorSpace>
+#include <QGestureEvent>
+#include <QLineF>
 #include <QMouseEvent>
+#include <QPinchGesture>
+#include <QSwipeGesture>
 #include <QScrollBar>
 #include <QMimeData>
 #include <QImageReader>
@@ -18,6 +22,8 @@
 GraphicsView::GraphicsView(QWidget *parent)
     : QGraphicsView (parent)
 {
+    viewport()->grabGesture(Qt::PinchGesture);
+    viewport()->grabGesture(Qt::SwipeGesture);
     setDragMode(QGraphicsView::ScrollHandDrag);
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -428,6 +434,56 @@ void GraphicsView::mouseReleaseEvent(QMouseEvent *event)
     }
 
     return QGraphicsView::mouseReleaseEvent(event);
+}
+
+bool GraphicsView::viewportEvent(QEvent *event)
+{
+    if (event->type() != QEvent::Gesture) {
+        return QGraphicsView::viewportEvent(event);
+    }
+
+    auto *gestures = static_cast<QGestureEvent *>(event);
+    if (auto *pinch = static_cast<QPinchGesture *>(gestures->gesture(Qt::PinchGesture))) {
+        if (pinch->state() == Qt::GestureStarted || pinch->state() == Qt::GestureUpdated) {
+            const QPoint center = viewport()->mapFromGlobal(pinch->centerPoint()).toPoint();
+            if (pinch->state() == Qt::GestureStarted) {
+                m_pinchAnchor = mapToScene(center);
+            }
+            const qreal factor = pinch->scaleFactor();
+            if (qIsFinite(factor) && factor > 0 && !qFuzzyCompare(factor, 1.0)) {
+                zoomView(qMin(factor, 1000.0 / scaleFactor()));
+                // Keep the image under the fingers, independent of the mouse position.
+                centerOn(m_pinchAnchor + mapToScene(viewport()->rect().center()) - mapToScene(center));
+            }
+        } else if (pinch->state() == Qt::GestureFinished) {
+            // Snap to quarter turns only after the fingers leave the screen.
+            const int turns = qRound(pinch->totalRotationAngle() / 90.0) % 4;
+            if (turns != 0) {
+                for (int i = 0; i < qAbs(turns); ++i) {
+                    rotateView(turns > 0);
+                }
+                displayScene();
+            }
+        }
+        gestures->accept(pinch);
+        return true;
+    }
+
+    if (auto *swipe = static_cast<QSwipeGesture *>(gestures->gesture(Qt::SwipeGesture))) {
+        // Qt can report a horizontal direction even for a nearly vertical swipe.
+        const auto direction = QLineF::fromPolar(1, swipe->swipeAngle());
+        if (swipe->state() == Qt::GestureFinished && qAbs(direction.dx()) > qAbs(direction.dy())) {
+            if (swipe->horizontalDirection() == QSwipeGesture::Left) {
+                emit nextImageRequested();
+            } else if (swipe->horizontalDirection() == QSwipeGesture::Right) {
+                emit previousImageRequested();
+            }
+        }
+        gestures->accept(swipe);
+        return true;
+    }
+
+    return QGraphicsView::viewportEvent(event);
 }
 
 void GraphicsView::wheelEvent(QWheelEvent *event)

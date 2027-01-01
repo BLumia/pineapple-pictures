@@ -53,6 +53,8 @@ public:
 signals:
     void navigatorViewRequired(bool required, QTransform transform);
     void viewportRectChanged();
+    void previousImageRequested();
+    void nextImageRequested();
     // emitted whenever the view's scale factor changed (zoom, fit, reset, ...)
     void scaleFactorChanged(qreal scaleFactor);
 
@@ -60,6 +62,7 @@ public slots:
     void toggleCheckerboard(bool invertCheckerboardColor = false);
 
 private:
+    bool viewportEvent(QEvent *event) override;
     void mousePressEvent(QMouseEvent * event) override;
     void mouseMoveEvent(QMouseEvent * event) override;
     void mouseReleaseEvent(QMouseEvent * event) override;
@@ -73,6 +76,8 @@ private:
     void applyTransformationModeByScaleFactor();
 
     inline bool shouldAvoidTransform() const;
+
+    QPointF m_pinchAnchor;
 
     // Consider switch to 3 state for "no fit", "always fit" and "fit when view is smaller"?
     // ... or even more? e.g. "fit/snap width" things...
