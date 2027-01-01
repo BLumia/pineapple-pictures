@@ -329,7 +329,7 @@
     <message>
         <location filename="../actionmanager.cpp" line="96"/>
         <source>Actual Size / Fit to View</source>
-        <translation type="unfinished"></translation>
+        <translation>Ware grootte/Inpassen</translation>
     </message>
     <message>
         <location filename="../actionmanager.cpp" line="99"/>
@@ -784,7 +784,7 @@
     <message>
         <location filename="../settingsdialog.cpp" line="54"/>
         <source>Checkerboard</source>
-        <translation type="unfinished"></translation>
+        <translation>Schaakbord</translation>
     </message>
     <message>
         <location filename="../settingsdialog.cpp" line="66"/>
@@ -829,7 +829,7 @@
     <message>
         <location filename="../settingsdialog.cpp" line="97"/>
         <source>Minimize</source>
-        <translation type="unfinished"></translation>
+        <translation>Minimaliseren</translation>
     </message>
     <message>
         <location filename="../settingsdialog.cpp" line="101"/>
@@ -923,17 +923,17 @@
     <message>
         <location filename="../settingsdialog.cpp" line="155"/>
         <source>Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Standaardwaarden</translation>
     </message>
     <message>
         <location filename="../settingsdialog.cpp" line="177"/>
         <source>Light checkerboard colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Lichte schaakbordkleuren</translation>
     </message>
     <message>
         <location filename="../settingsdialog.cpp" line="179"/>
         <source>Dark checkerboard colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Donkere schaakbordkleuren</translation>
     </message>
     <message>
         <location filename="../settingsdialog.cpp" line="182"/>
