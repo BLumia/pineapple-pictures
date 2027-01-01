@@ -262,6 +262,11 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../mainwindow.cpp" line="1030"/>
+        <source>Could not open the image with another application.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../mainwindow.cpp" line="919"/>
         <source>Move to trash failed, it might caused by file permission issue, file system limitation, or platform limitation.</source>
         <translation type="unfinished"></translation>
@@ -411,6 +416,11 @@
     <message>
         <location filename="../actionmanager.cpp" line="122"/>
         <source>Help</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../actionmanager.cpp" line="127"/>
+        <source>Open With...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
