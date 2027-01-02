@@ -313,7 +313,7 @@
     <message>
         <location filename="../actionmanager.cpp" line="96"/>
         <source>Actual Size / Fit to View</source>
-        <translation type="unfinished"></translation>
+        <translation>الحجم الفعلي \ ملائمة النافذة</translation>
     </message>
     <message>
         <location filename="../actionmanager.cpp" line="99"/>
@@ -768,7 +768,7 @@
     <message>
         <location filename="../settingsdialog.cpp" line="54"/>
         <source>Checkerboard</source>
-        <translation type="unfinished"></translation>
+        <translation>شبكة</translation>
     </message>
     <message>
         <location filename="../settingsdialog.cpp" line="66"/>
@@ -813,7 +813,7 @@
     <message>
         <location filename="../settingsdialog.cpp" line="97"/>
         <source>Minimize</source>
-        <translation type="unfinished"></translation>
+        <translation>تصغير النافذة</translation>
     </message>
     <message>
         <location filename="../settingsdialog.cpp" line="101"/>
@@ -907,17 +907,17 @@
     <message>
         <location filename="../settingsdialog.cpp" line="155"/>
         <source>Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة تعيين</translation>
     </message>
     <message>
         <location filename="../settingsdialog.cpp" line="177"/>
         <source>Light checkerboard colors</source>
-        <translation type="unfinished"></translation>
+        <translation>ألوان الشبكة الفاتحة</translation>
     </message>
     <message>
         <location filename="../settingsdialog.cpp" line="179"/>
         <source>Dark checkerboard colors</source>
-        <translation type="unfinished"></translation>
+        <translation>ألوان الشبكة الداكنة</translation>
     </message>
     <message>
         <location filename="../settingsdialog.cpp" line="182"/>
