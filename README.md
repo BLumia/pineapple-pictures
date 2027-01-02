@@ -67,6 +67,17 @@ Image formats supports rely on Qt's imageformats plugins, just get the plugins y
 
 It's possible to build it under Windows, Linux, macOS, and maybe other desktop platforms that Qt is ported to. For platform specific build instructions, please read the [related wiki page](https://github.com/BLumia/pineapple-pictures/wiki/Platform-Specific-Build-Instructions).
 
+### Windows installer (optional)
+
+Use the [Windows CI build environment](.github/workflows/build.yml) with CPack 3.19 or newer, PowerShell 7 (`pwsh`) and NSIS 3 (`makensis`) on `PATH`. Run these commands from the repository root.
+
+```powershell
+./.github/scripts/build.ps1
+cpack --config build-msvc/CPackConfig.cmake -C Release -G NSIS -B build-msvc
+```
+
+CPack installs the Release build into a fresh staging directory and runs the Windows deployment script there to include runtime DLLs, image plugins and the file association helper. The installer is written to `build-msvc`. Files in `install-msvc` are left alone. When upgrading, accept the prompt to uninstall the previous version first so files dropped by the new package are removed. The default archive format is unchanged.
+
 ## License
 
 Pineapple Pictures as a whole is licensed under MIT license. Individual files may have a different, but compatible license.
